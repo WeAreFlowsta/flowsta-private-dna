@@ -1,0 +1,19 @@
+# Rust
+target/
+
+# Holochain
+workdir/*.dna
+workdir/*.happ
+*.dna
+*.happ
+
+# Build artifacts
+*.wasm
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+

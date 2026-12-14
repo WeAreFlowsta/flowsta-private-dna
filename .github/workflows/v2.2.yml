@@ -1,0 +1,41 @@
+name: v2.2
+
+# Builds the v2.2 DNA and runs its tests on real Holochain 0.7.1 conductors.
+on:
+  pull_request:
+    paths: ["v2.2/**", ".github/workflows/v2.2.yml"]
+  push:
+    branches: [main]
+    paths: ["v2.2/**", ".github/workflows/v2.2.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.94.0
+          targets: wasm32-unknown-unknown
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.99.1
+      - name: The packing tool, kept between runs
+        id: hc
+        uses: actions/cache@v4
+        with:
+          path: ~/.cargo/bin/hc
+          key: hc-0.7.1-${{ runner.os }}
+      - name: Install the packing tool
+        if: steps.hc.outputs.cache-hit != 'true'
+        run: cargo +1.99.1 install holochain_cli --version 0.7.1 --locked
+      - name: Build and pack the DNA
+        working-directory: v2.2
+        run: HC=hc bash build.sh
+      - name: Tests on real conductors
+        working-directory: v2.2/tests
+        run: cargo test -- --test-threads=1
