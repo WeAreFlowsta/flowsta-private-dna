@@ -1,23 +1,26 @@
 # Security Policy
 
-## Reporting a Vulnerability
+## Reporting a vulnerability
 
-**Please do not report security vulnerabilities through public GitHub issues.**
+Please do not open a public issue for a security problem. Report it privately in one of two ways:
 
-Instead, please email security@flowsta.com with:
+- **GitHub:** open the **Security** tab of this repository and choose **Report a vulnerability**. Only you and we can see the report.
+- **Email:** security@flowsta.com
 
-1. **Description** - Detailed explanation of the vulnerability
-2. **Steps to Reproduce** - How to trigger the issue
-3. **Impact** - Potential consequences (decryption, data leakage, etc.)
-4. **Suggested Fix** - If you have one (optional)
-5. **Your Contact Info** - For follow-up questions
+Please include what you found, the version, the steps to reproduce it, and what it could lead to.
 
-### What to Expect
+## What to expect
 
-- **Initial Response**: Within 48 hours
-- **Status Update**: Within 1 week
-- **Fix Timeline**: Critical issues treated as P0 (immediate)
-- **Credit**: We'll credit you in our security advisories (unless you prefer anonymity)
+- We reply within five working days to say we have your report.
+- We tell you what we found and when a fix is planned.
+- Once a fix is released we publish a security advisory and credit you in it, unless you prefer not to be named.
+- We do not run a bug bounty program and do not pay for reports.
+
+## Please
+
+- Test only with your own accounts, identities and devices.
+- Do not access or change other people's data, and do not disrupt the live service.
+- Give us time to release a fix before you publish.
 
 ## Supported Versions
 
@@ -194,37 +197,6 @@ If you're integrating this DNA into your application:
 - **November 2025**: Update chain bug discovered → Fixed in v1.5
 - **January 2026**: Production deployment with 3-node redundancy
 
-## Responsible Disclosure
-
-We follow **coordinated disclosure**:
-
-1. **Report received** → Acknowledge within 48 hours
-2. **Assess severity** → P0 (critical) gets immediate attention
-3. **Develop fix** → Tested on staging before production
-4. **Deploy patch** → Production deployment (with user migration if needed)
-5. **Public advisory** → After fix is deployed (credits researcher)
-
-**Timeline**: 
-- Critical issues: 72 hours to patch
-- High issues: 2 weeks to patch
-- Medium/Low: Next release cycle
-
-## Bug Bounty
-
-We currently don't have a formal bug bounty program, but we deeply appreciate security research and will:
-
-- Credit you in our security advisories
-- Consider financial compensation for critical vulnerabilities
-- Fast-track your contributions
-- Provide references for responsible disclosure
-
-### High-Value Targets
-
-- Encryption bypass vulnerabilities
-- Key derivation weaknesses
-- Update chain corruption bugs
-- Data leakage in error handling
-
 ## Security FAQs
 
 ### Q: Why open-source a "Private" DNA?
@@ -247,14 +219,8 @@ We currently don't have a formal bug bounty program, but we deeply appreciate se
 
 **A**: Yes! That's why we're open-source. See `/v1.9/zomes/private_data/` for implementation.
 
-## Contact
-
-**Security Email**: security@flowsta.com  
-**PGP Key**: (Coming soon)  
-**Response Time**: 48 hours (24h for critical issues)
-
 ---
 
-**Last Updated**: January 2026  
+**Last Updated**: December 2026  
 **Maintained by**: [Flowsta Security Team](https://flowsta.com)  
 **Encryption**: AES-256-GCM + Scrypt (auditable code)
